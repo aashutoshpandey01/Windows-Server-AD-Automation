@@ -1,0 +1,6 @@
+logs/
+*.log
+reports/
+*.tmp
+*.bak
+scripts/users.csv
