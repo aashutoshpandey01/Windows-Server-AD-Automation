@@ -1,44 +1,30 @@
 # Windows Server & Active Directory Automation
 
-A practical PowerShell infrastructure administration and automation project focused on Windows Server monitoring, Active Directory auditing, network services, storage, IIS, backup and patch auditing, and remote server administration.
+A PowerShell automation project for Windows Server administration, infrastructure monitoring, Active Directory auditing, and scheduled operational reporting.
 
-This project demonstrates real-world Windows Server administration tasks using PowerShell 7 and Windows Task Scheduler.
+This repository contains practical PowerShell scripts developed and tested in a Windows Server lab environment.
 
----
+## Project Overview
 
-## Project Objectives
+The purpose of this project is to automate common Windows Server administration tasks and demonstrate practical infrastructure support and system administration skills.
 
-- Automate routine Windows Server administration tasks.
-- Monitor server health, services, storage and event logs.
-- Audit Active Directory users, groups and organizational units.
-- Monitor DNS and DHCP infrastructure.
-- Audit IIS websites, application pools and file server resources.
-- Review backup and Windows patch information.
-- Perform remote server administration checks.
-- Schedule recurring administrative tasks using Windows Task Scheduler.
+The scripts cover:
 
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Windows Server 2025 | Server operating system |
-| PowerShell 7.7.1 | Administration and automation |
-| Active Directory | Identity and directory management |
-| DNS / DHCP | Network infrastructure services |
-| IIS | Web server administration |
-| Windows Task Scheduler | Automated script execution |
-| PowerShell Remoting | Remote administration |
-| Git | Version control |
-| GitHub | Source code hosting |
-| VMware Workstation | Virtualized lab environment |
+- Windows Server health monitoring
+- Windows service monitoring
+- Storage monitoring
+- Windows event log monitoring
+- Active Directory auditing
+- DNS and DHCP monitoring
+- IIS and file server auditing
+- Backup and patch auditing
+- Remote server auditing
+- Scheduled task automation
 
 ## Repository Structure
 
 ```text
 Windows-Server-AD-Automation/
-│
-├── README.md
-├── .gitignore
 │
 ├── scripts/
 │   ├── 00-Create-ScheduledTasks.ps1
@@ -55,290 +41,221 @@ Windows-Server-AD-Automation/
 ├── Logs/
 │   └── .gitkeep
 │
-└── Reports/
-    └── .gitkeep
+├── Reports/
+│   └── .gitkeep
+│
+├── .gitignore
+└── README.md
 ```
 
-## Automation Scripts
+## PowerShell Scripts
 
-### 00 - Scheduled Tasks Setup
+### 00 — Scheduled Tasks Setup
 
-**File:** `scripts/00-Create-ScheduledTasks.ps1`
+**File:** `00-Create-ScheduledTasks.ps1`
 
-**Purpose:**
-Creates and configures Windows Task Scheduler tasks for recurring PowerShell administration scripts.
+Master setup script for creating or updating all nine scheduled automation tasks.
 
-**Key functions:**
-- Registers scheduled PowerShell scripts.
-- Configures execution using SYSTEM.
-- Enables highest privileges.
-- Configures missed-start execution.
-- Organizes tasks under a dedicated Task Scheduler folder.
+Responsibilities:
 
-**Execution:**
+- Creates the Task Scheduler folder.
+- Registers the nine automation scripts.
+- Configures daily, weekly, and monthly schedules.
+- Runs tasks under the SYSTEM account.
+- Configures highest privileges.
+- Enables execution after a missed scheduled start.
+- Uses the script directory dynamically through `$PSScriptRoot`.
 
-```powershell
-.\00-Create-ScheduledTasks.ps1
-```
+### 01 — Server Health Monitoring
 
-### 01 - Server Health Monitoring
+**File:** `01-ServerHealth.ps1`
 
-**File:** `scripts/01-ServerHealth.ps1`
+Performs routine Windows Server health checks and generates operational information about server resources.
 
-**Purpose:**
-Collects important Windows Server health information.
+### 02 — Service Monitoring
 
-**Key functions:**
-- Operating system information.
-- CPU information and utilization.
-- Memory information.
-- Server uptime and system details.
-- Basic infrastructure health checks.
+**File:** `02-ServiceMonitoring.ps1`
 
-### 02 - Windows Service Monitoring
+Monitors Windows services and provides information useful for identifying service-related issues.
 
-**File:** `scripts/02-ServiceMonitoring.ps1`
+### 03 — Storage Monitoring
 
-**Purpose:**
-Checks Windows services and identifies services that are not running as expected.
+**File:** `03-StorageMonitoring.ps1`
 
-**Key functions:**
-- Retrieves Windows service status.
-- Identifies stopped services.
-- Checks important infrastructure services.
-- Provides service monitoring information.
+Checks server storage information and helps identify potential disk-space issues.
 
-### 03 - Storage Monitoring
+### 04 — Event Log Monitoring
 
-**File:** `scripts/03-StorageMonitoring.ps1`
+**File:** `04-EventLogMonitoring.ps1`
 
-**Purpose:**
-Monitors server storage capacity and available disk space.
+Collects Windows event log information to help identify system and operational errors.
 
-**Key functions:**
-- Lists disk volumes.
-- Checks total disk capacity.
-- Calculates available storage.
-- Identifies volumes with low free space.
+### 05 — Active Directory Audit
 
-### 04 - Windows Event Log Monitoring
+**File:** `05-ActiveDirectoryAudit.ps1`
 
-**File:** `scripts/04-EventLogMonitoring.ps1`
+Performs Active Directory auditing and generates directory-related operational information.
 
-**Purpose:**
-Reviews Windows event logs for system and operational issues.
+### 06 — DNS and DHCP Monitoring
 
-**Key functions:**
-- Checks Windows event logs.
-- Identifies error and warning events.
-- Reviews relevant event information.
-- Supports troubleshooting and incident investigation.
+**File:** `06-DNS-DHCPMonitoring.ps1`
 
-### 05 - Active Directory Audit
+Checks DNS and DHCP infrastructure components and provides information for troubleshooting network services.
 
-**File:** `scripts/05-ActiveDirectoryAudit.ps1`
+### 07 — IIS and File Server Audit
 
-**Purpose:**
-Collects and audits Active Directory information.
+**File:** `07-IIS-FileServerAudit.ps1`
 
-**Key functions:**
-- User account information.
-- Group information.
-- Organizational unit information.
-- Directory account auditing.
-- Supports basic identity administration reviews.
+Performs auditing of IIS and file server components to support routine infrastructure administration.
 
-**Requirement:** Active Directory PowerShell module and appropriate domain permissions.
+### 08 — Backup and Patch Audit
 
-### 06 - DNS and DHCP Monitoring
+**File:** `08-Backup-PatchAudit.ps1`
 
-**File:** `scripts/06-DNS-DHCPMonitoring.ps1`
+Collects backup and patch-related information to support operational checks and maintenance activities.
 
-**Purpose:**
-Checks important DNS and DHCP infrastructure components.
+### 09 — Remote Server Audit
 
-**Key functions:**
-- DNS service and configuration checks.
-- DHCP service information.
-- Infrastructure status checks.
-- Supports network service troubleshooting.
+**File:** `09-RemoteServerAudit.ps1`
 
-**Requirement:** Relevant DNS/DHCP management tools and permissions.
+Performs remote server auditing to support centralized infrastructure administration.
 
-### 07 - IIS and File Server Audit
+## Automated Task Schedule
 
-**File:** `scripts/07-IIS-FileServerAudit.ps1`
-
-**Purpose:**
-Reviews IIS and file server administration information.
-
-**Key functions:**
-- IIS website information.
-- Application pool status.
-- File server resource auditing.
-- Shared resource and infrastructure checks.
-
-**Requirement:** IIS management tools and appropriate file server permissions.
-
-### 08 - Backup and Patch Audit
-
-**File:** `scripts/08-Backup-PatchAudit.ps1`
-
-**Purpose:**
-Reviews backup-related information and Windows patch status.
-
-**Key functions:**
-- Backup status checks.
-- Windows update and patch information.
-- Administrative audit information.
-- Helps identify maintenance and backup review requirements.
-
-**Note:** This is an auditing script. Its execution should not be confused with creating or running a backup job.
-
-### 09 - Remote Server Audit
-
-**File:** `scripts/09-RemoteServerAudit.ps1`
-
-**Purpose:**
-Performs administrative checks against remote Windows servers.
-
-**Key functions:**
-- Remote server connectivity checks.
-- Remote system information.
-- Server status auditing.
-- Supports centralized infrastructure administration.
-
-**Requirement:** Network connectivity, configured PowerShell Remoting and appropriate remote permissions.
-
----
-
-## Scheduled Automation
-
-The administration scripts are configured through Windows Task Scheduler.
+The master setup script defines the following schedules:
 
 | Script | Frequency | Schedule |
 |---|---|---|
-| 01 - Server Health | Daily | 07:00 AM |
-| 02 - Service Monitoring | Daily | 07:00 AM |
-| 03 - Storage Monitoring | Daily | 07:00 AM |
-| 04 - Event Log Monitoring | Daily | 07:00 AM |
-| 05 - Active Directory Audit | Weekly | Sunday, 08:00 AM |
-| 06 - DNS/DHCP Monitoring | Daily | 07:00 AM |
-| 07 - IIS/File Server Audit | Daily | 07:00 AM |
-| 08 - Backup/Patch Audit | Weekly | Sunday, 08:00 AM |
-| 09 - Remote Server Audit | Monthly | First day, 09:00 AM |
+| 01 — Server Health | Daily | 07:00 AM |
+| 02 — Service Monitoring | Daily | 07:00 AM |
+| 03 — Storage Monitoring | Daily | 07:00 AM |
+| 04 — Event Log Monitoring | Daily | 07:00 AM |
+| 05 — Active Directory Audit | Weekly | Sunday, 08:00 AM |
+| 06 — DNS/DHCP Monitoring | Daily | 07:00 AM |
+| 07 — IIS/File Server Audit | Daily | 07:00 AM |
+| 08 — Backup/Patch Audit | Weekly | Sunday, 08:00 AM |
+| 09 — Remote Server Audit | Monthly | First day, 09:00 AM |
 
-### Scheduled Task Configuration
+All nine scheduled tasks are defined in the master setup script.
 
-- Execution account: SYSTEM
-- Privilege level: Highest
-- Missed execution: Run as soon as possible after a scheduled start is missed.
-- PowerShell executable: `pwsh.exe`
+### Task Scheduler Configuration
+
 - Task Scheduler folder: `\PowerShell-Scripts\`
+- Execution account: `SYSTEM`
+- Privilege level: Highest
+- Missed-start handling: Enabled
+- PowerShell executable: PowerShell 7 (`pwsh.exe`)
 
-Script 08 is registered separately in the current lab configuration. The master setup script should include it before being used to recreate all nine scheduled tasks on another system.
+## Requirements
 
-## Installation and Requirements
+- Windows Server
+- PowerShell 7
+- Administrator privileges for initial task registration
+- Appropriate Windows Server roles and features for the scripts being used
+- Active Directory PowerShell module for Active Directory operations
+- Network connectivity and suitable permissions for remote auditing
 
-### Prerequisites
+Some scripts require specific server roles, modules, permissions, or configured infrastructure components.
 
-1. Windows Server or a compatible Windows environment.
-2. PowerShell 7.
-3. Administrative permissions where required.
-4. Required PowerShell modules and Windows management tools.
-5. Network access to remote systems where applicable.
-6. Configured Active Directory and PowerShell Remoting for domain-specific tasks.
+## Installation and Usage
 
-Some scripts depend on Windows Server roles and features such as AD DS, DNS, DHCP, IIS and Windows Server Backup.
-
-Install only the features and management tools needed for the scripts you intend to execute.
-
-## Running the Scripts
-
-Open PowerShell with appropriate administrative permissions.
-
-Navigate to the scripts directory:
+### 1. Clone the Repository
 
 ```powershell
-Set-Location "C:\AdminAutomation\powershell-scripts\scripts"
+git clone git@github.com:aashutoshpandey01/Windows-Server-AD-Automation.git
 ```
 
-Run an individual script:
+### 2. Navigate to the Project
 
 ```powershell
-.\01-ServerHealth.ps1
+cd Windows-Server-AD-Automation
 ```
 
-Run all nine administration scripts sequentially:
+### 3. Run an Individual Script
+
+Example:
 
 ```powershell
-Get-ChildItem ".\0[1-9]-*.ps1" |
-Sort-Object Name |
-ForEach-Object {
-    Write-Host "`nRunning $($_.Name)" -ForegroundColor Cyan
-    & $_.FullName
-}
+.\scripts\01-ServerHealth.ps1
 ```
 
-The command above executes scripts 01 through 09. It does not execute the scheduled-task setup script.
+Run PowerShell as an administrator when the script requires elevated privileges.
 
-To inspect registered scheduled tasks:
+### 4. Configure Scheduled Tasks
+
+Open an elevated PowerShell 7 session and execute:
+
+```powershell
+.\scripts\00-Create-ScheduledTasks.ps1
+```
+
+The master setup script creates or updates all nine scheduled tasks.
+
+### 5. Verify Scheduled Tasks
 
 ```powershell
 Get-ScheduledTask -TaskPath "\PowerShell-Scripts\"
 ```
 
-To inspect their execution information:
+Check the task execution information:
 
 ```powershell
-Get-ScheduledTask -TaskPath "\PowerShell-Scripts\" |
-ForEach-Object {
-    $_ | Get-ScheduledTaskInfo
-}
+Get-ScheduledTaskInfo -TaskName "01-ServerHealth-Daily" -TaskPath "\PowerShell-Scripts\"
 ```
 
 ## Logs and Reports
 
-The project contains dedicated directories for generated operational data:
+The repository contains two directories:
 
-- `Logs/` - Intended for script execution logs and monitoring records.
-- `Reports/` - Intended for generated administrative audit reports.
+- `Logs/` — intended for operational log output.
+- `Reports/` — intended for generated reports.
 
-Generated logs and reports are excluded from Git tracking to avoid committing machine-specific runtime data.
+Generated log and report files are excluded from Git tracking through `.gitignore`.
 
-## Security and Operational Considerations
+The `.gitkeep` files preserve these directories in the repository while they are empty.
 
-- Review scripts before executing them in production.
-- Use the minimum permissions required for each task.
-- Protect administrative credentials.
-- Configure PowerShell Remoting securely.
-- Verify remote server permissions and connectivity.
-- Test changes in a lab environment before production deployment.
-- Review script output and generated reports after execution.
-- Validate backup status independently when required.
+## Important Notes
+
+- Review script configuration and environment requirements before running scripts on production servers.
+- Update any environment-specific settings before using the scripts on another server.
+- Remote auditing requires appropriate connectivity and permissions.
+- Running tasks under SYSTEM does not automatically grant access to remote network resources.
+- Scheduled execution does not replace manual verification of script results.
+- Review generated reports and logs regularly.
+
+## Technologies Used
+
+- Windows Server
+- PowerShell 7
+- Active Directory
+- DNS and DHCP
+- IIS
+- Windows Task Scheduler
+- Git and GitHub
 
 ## Skills Demonstrated
 
-- Windows Server Administration
-- PowerShell Scripting and Automation
-- Active Directory Administration
-- DNS and DHCP Management
-- IIS Administration
-- File Server Auditing
-- Server Health Monitoring
-- Storage Monitoring
-- Windows Event Log Analysis
-- Backup and Patch Auditing
-- Windows Task Scheduler
-- PowerShell Remoting
-- Git and GitHub
+- Windows Server administration
+- PowerShell scripting and automation
+- Active Directory administration and auditing
+- Infrastructure monitoring
+- Windows services and event log troubleshooting
+- Storage administration
+- DNS and DHCP operations
+- IIS and file server administration
+- Scheduled task management
+- Backup and patch auditing
+- Remote server administration
+- Git and GitHub version control
 
 ## Author
 
-**GitHub:** [@aashutoshpandey01](https://github.com/aashutoshpandey01)
+**Aashutosh Pandey**
 
-**Repository:** [Windows-Server-AD-Automation](https://github.com/aashutoshpandey01/Windows-Server-AD-Automation)
+GitHub: [@aashutoshpandey01](https://github.com/aashutoshpandey01)
+
+Repository: [Windows-Server-AD-Automation](https://github.com/aashutoshpandey01/Windows-Server-AD-Automation)
 
 ---
 
-This project is maintained as a practical Windows Server infrastructure administration and automation lab.
+*This project is part of a hands-on learning journey focused on Windows Server administration, infrastructure operations, and cloud infrastructure support.*
