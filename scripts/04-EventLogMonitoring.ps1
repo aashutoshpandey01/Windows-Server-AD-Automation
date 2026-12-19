@@ -1,18 +1,23 @@
-﻿# Daily Event Log Monitoring Report
+﻿
+# Daily Event Log Monitoring Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\04-EventLogMonitoring"
 $LogFolder = "$Base\Logs\04-EventLogMonitoring"
-$ReportFile = "$ReportFolder\EventLogMonitoring.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\EventLogMonitoring_$Timestamp.txt"
+$LogFile = "$LogFolder\04-EventLogMonitoring_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\04-EventLogMonitoring.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting event log monitoring..."

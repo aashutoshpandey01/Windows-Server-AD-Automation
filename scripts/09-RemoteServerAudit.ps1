@@ -1,18 +1,22 @@
-﻿# Weekly Remote Server Inventory Report
+﻿
+# Weekly Remote Server Inventory Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\09-RemoteServerAudit"
 $LogFolder = "$Base\Logs\09-RemoteServerAudit"
-$ReportFile = "$ReportFolder\RemoteServerAudit.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+$ReportFile = "$ReportFolder\RemoteServerAudit_$Timestamp.txt"
+$LogFile = "$LogFolder\09-RemoteServerAudit_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\09-RemoteServerAudit.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting remote server audit..."

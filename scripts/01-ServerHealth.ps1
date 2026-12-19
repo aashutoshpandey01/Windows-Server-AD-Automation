@@ -1,18 +1,23 @@
-﻿# Daily Server Health Report
+﻿
+# Daily Server Health Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\01-ServerHealth"
 $LogFolder = "$Base\Logs\01-ServerHealth"
-$ReportFile = "$ReportFolder\ServerHealth.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\ServerHealth_$Timestamp.txt"
+$LogFile = "$LogFolder\01-ServerHealth_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\01-ServerHealth.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting server health check..."

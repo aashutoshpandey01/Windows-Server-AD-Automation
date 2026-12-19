@@ -17,3 +17,5 @@
 
 # PowerShell temporary files
 *.ps1.bak
+
+TaskBackups/

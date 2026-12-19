@@ -44,9 +44,13 @@ Windows-Server-AD-Automation/
 ├── Reports/
 │   └── .gitkeep
 │
+├── TaskBackups/
+│
 ├── .gitignore
 └── README.md
 ```
+
+The `Logs/` and `Reports/` directories contain automatically generated subdirectories for individual monitoring tasks.
 
 ## PowerShell Scripts
 
@@ -205,14 +209,40 @@ Get-ScheduledTaskInfo -TaskName "01-ServerHealth-Daily" -TaskPath "\PowerShell-S
 
 ## Logs and Reports
 
-The repository contains two directories:
+The project uses two main directories:
 
-- `Logs/` — intended for operational log output.
-- `Reports/` — intended for generated reports.
+- `Logs/` — stores execution transcripts.
+- `Reports/` — stores generated operational reports.
+
+Each monitoring script creates its own subdirectory under both locations.
+
+Every execution generates a separate report and transcript log using a timestamped filename.
+
+Filename format:
+
+```text
+ScriptName_yyyy-MM-dd_HH-mm-ss.txt
+```
+
+Example:
+
+```text
+Reports/
+└── 01-ServerHealth/
+    ├── ServerHealth_2026-12-19_07-00-00.txt
+    └── ServerHealth_2026-12-20_07-00-00.txt
+
+Logs/
+└── 01-ServerHealth/
+    ├── 01-ServerHealth_2026-12-19_07-00-00.txt
+    └── 01-ServerHealth_2026-12-20_07-00-00.txt
+```
+
+This allows previous reports and execution logs to be retained without overwriting files from earlier runs.
 
 Generated log and report files are excluded from Git tracking through `.gitignore`.
 
-The `.gitkeep` files preserve these directories in the repository while they are empty.
+The `.gitkeep` files preserve the main `Logs/` and `Reports/` directories in the repository.
 
 ## Important Notes
 
@@ -222,6 +252,7 @@ The `.gitkeep` files preserve these directories in the repository while they are
 - Running tasks under SYSTEM does not automatically grant access to remote network resources.
 - Scheduled execution does not replace manual verification of script results.
 - Review generated reports and logs regularly.
+- Timestamped filenames help preserve historical execution records.
 
 ## Technologies Used
 

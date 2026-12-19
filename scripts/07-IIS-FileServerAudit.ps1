@@ -1,18 +1,23 @@
-﻿# Weekly IIS and File Server Audit Report
+﻿
+# Weekly IIS and File Server Audit Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\07-IIS-FileServerAudit"
 $LogFolder = "$Base\Logs\07-IIS-FileServerAudit"
-$ReportFile = "$ReportFolder\IIS-FileServerAudit.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\IIS-FileServerAudit_$Timestamp.txt"
+$LogFile = "$LogFolder\07-IIS-FileServerAudit_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\07-IIS-FileServerAudit.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting IIS and File Server audit..."

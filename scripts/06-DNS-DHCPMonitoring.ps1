@@ -1,18 +1,23 @@
-﻿# Daily DNS and DHCP Monitoring Report
+﻿
+# Daily DNS and DHCP Monitoring Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\06-DNS-DHCPMonitoring"
 $LogFolder = "$Base\Logs\06-DNS-DHCPMonitoring"
-$ReportFile = "$ReportFolder\DNS-DHCPMonitoring.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\DNS-DHCPMonitoring_$Timestamp.txt"
+$LogFile = "$LogFolder\06-DNS-DHCPMonitoring_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\06-DNS-DHCPMonitoring.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting DNS and DHCP monitoring..."

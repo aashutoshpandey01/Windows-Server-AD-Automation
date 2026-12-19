@@ -1,18 +1,23 @@
-﻿# Daily Storage Monitoring Report
+﻿
+# Daily Storage Monitoring Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\03-StorageMonitoring"
 $LogFolder = "$Base\Logs\03-StorageMonitoring"
-$ReportFile = "$ReportFolder\StorageMonitoring.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\StorageMonitoring_$Timestamp.txt"
+$LogFile = "$LogFolder\03-StorageMonitoring_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\03-StorageMonitoring.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting storage monitoring..."

@@ -1,18 +1,23 @@
-﻿# Weekly Active Directory Audit Report
+﻿
+# Weekly Active Directory Audit Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\05-ActiveDirectoryAudit"
 $LogFolder = "$Base\Logs\05-ActiveDirectoryAudit"
-$ReportFile = "$ReportFolder\ActiveDirectoryAudit.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\ActiveDirectoryAudit_$Timestamp.txt"
+$LogFile = "$LogFolder\05-ActiveDirectoryAudit_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\05-ActiveDirectoryAudit.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Import-Module ActiveDirectory

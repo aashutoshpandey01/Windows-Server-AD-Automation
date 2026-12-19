@@ -1,18 +1,22 @@
-﻿# Weekly Backup and Patch Audit Report
+﻿
+# Weekly Backup and Patch Audit Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\08-Backup-PatchAudit"
 $LogFolder = "$Base\Logs\08-Backup-PatchAudit"
-$ReportFile = "$ReportFolder\Backup-PatchAudit.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+$ReportFile = "$ReportFolder\Backup-PatchAudit_$Timestamp.txt"
+$LogFile = "$LogFolder\08-Backup-PatchAudit_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\08-Backup-PatchAudit.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting backup and patch audit..."

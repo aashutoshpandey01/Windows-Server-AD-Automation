@@ -1,18 +1,23 @@
-﻿# Daily Windows Service Monitoring Report
+﻿
+# Daily Windows Service Monitoring Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
 
 $ReportFolder = "$Base\Reports\02-ServiceMonitoring"
 $LogFolder = "$Base\Logs\02-ServiceMonitoring"
-$ReportFile = "$ReportFolder\ServiceMonitoring.txt"
+
+$Timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
+
+$ReportFile = "$ReportFolder\ServiceMonitoring_$Timestamp.txt"
+$LogFile = "$LogFolder\02-ServiceMonitoring_$Timestamp.txt"
 
 New-Item -Path "$Base\Scripts" -ItemType Directory -Force | Out-Null
 New-Item -Path $ReportFolder -ItemType Directory -Force | Out-Null
 New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
 
 # 2. Start logging
-Start-Transcript -Path "$LogFolder\02-ServiceMonitoring.log" -Append
+Start-Transcript -Path $LogFile
 
 try {
     Write-Output "Starting service monitoring..."
