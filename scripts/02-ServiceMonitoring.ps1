@@ -1,5 +1,4 @@
-﻿
-# Daily Windows Service Monitoring Report
+﻿# Daily Windows Service Monitoring Report
 
 # 1. Folder setup
 $Base = "C:\AdminAutomation\PowerShell-Scripts"
@@ -34,8 +33,13 @@ try {
         "WinRM", "EventLog", "RpcSs", "Schedule", "VSS",
         "MSSQLSERVER", "SQLSERVERAGENT", "Spooler",
         "Dnscache", "Dhcp", "W32Time", "BITS",
-        "CryptSvc", "TrustedInstaller", "Winmgmt",
-        "LanmanWorkstation", "vmms"
+        "CryptSvc", "TrustedInstaller", "Winmgmt", "vmms",
+        'MSSQL$SQLEXPRESS', "SQLBrowser", "SQLWriter",
+        "WinDefend", "MpsSvc", "CertSvc",
+        "ClusSvc", "TermService",
+        "MSDTC", "IsmServ", "SessionEnv", "UmRdpService",
+        "UALSVC", "UsoSvc", "vds", "MDCoreSvc", "WdNisSvc",
+        'SQLTELEMETRY$SQLEXPRESS', "SrmSvc"
     )
 
     $Services = Get-Service | Where-Object {

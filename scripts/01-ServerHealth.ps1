@@ -98,7 +98,10 @@ try {
         "LanmanServer", "LanmanWorkstation",
         "W3SVC", "WAS", "VSS",
         "WinRM", "EventLog", "RpcSs",
-        "Schedule"
+        "Schedule",
+        'MSSQL$SQLEXPRESS', "SQLBrowser", "SQLWriter",
+        "WinDefend", "MpsSvc", "CertSvc",
+        "ClusSvc", "TermService"
     )
 
     Get-Service | Where-Object { $_.Name -in $CriticalServices } |

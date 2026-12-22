@@ -1,3 +1,4 @@
+
 # Generated logs
 /Logs/*
 !/Logs/.gitkeep
@@ -6,16 +7,29 @@
 /Reports/*
 !/Reports/.gitkeep
 
+# Generated Task Scheduler files
+/taskscheduler/
+
+# Task Scheduler backups
+/TaskBackups/
+
 # Temporary and backup files
 *.tmp
 *.bak
 *.log
 *.cache
+*.old
+
+# PowerShell backup files
+*.ps1.bak
+*.psm1.bak
 
 # Editor configuration
 .vscode/
 
-# PowerShell temporary files
-*.ps1.bak
+# Windows temporary files
+Thumbs.db
+Desktop.ini
 
-TaskBackups/
+# PowerShell history
+*.pshistory

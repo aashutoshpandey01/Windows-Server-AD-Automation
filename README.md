@@ -19,6 +19,13 @@ The scripts cover:
 - IIS and file server auditing
 - Backup and patch auditing
 - Remote server auditing
+- SQL Server health monitoring
+- SQL database backup auditing
+- Windows Defender security auditing
+- Active Directory security auditing
+- Group Policy configuration auditing
+- AD authentication and LDAP diagnostics
+- Enterprise infrastructure auditing
 - Scheduled task automation
 
 ## Repository Structure
@@ -36,15 +43,20 @@ Windows-Server-AD-Automation/
 │   ├── 06-DNS-DHCPMonitoring.ps1
 │   ├── 07-IIS-FileServerAudit.ps1
 │   ├── 08-Backup-PatchAudit.ps1
-│   └── 09-RemoteServerAudit.ps1
+│   ├── 09-RemoteServerAudit.ps1
+│   ├── 10-SQLServer-HealthMonitoring.ps1
+│   ├── 11-SQL-DatabaseBackupAudit.ps1
+│   ├── 12-Defender-SecurityAudit.ps1
+│   ├── 13-ActiveDirectory-SecurityAudit.ps1
+│   ├── 14-GPO-ConfigurationAudit.ps1
+│   ├── 15-AD-Authentication-LDAP.ps1
+│   └── 16-Enterprise-InfrastructureAudit.ps1
 │
 ├── Logs/
 │   └── .gitkeep
 │
 ├── Reports/
 │   └── .gitkeep
-│
-├── TaskBackups/
 │
 ├── .gitignore
 └── README.md
@@ -58,14 +70,15 @@ The `Logs/` and `Reports/` directories contain automatically generated subdirect
 
 **File:** `00-Create-ScheduledTasks.ps1`
 
-Master setup script for creating or updating all nine scheduled automation tasks.
+Master setup script for creating or updating all sixteen scheduled automation tasks.
 
 Responsibilities:
 
-- Creates the Task Scheduler folder.
-- Registers the nine automation scripts.
+- Creates the Task Scheduler folder if it does not exist.
+- Preserves the existing configuration of scheduled tasks 01–09.
+- Registers the seven additional automation tasks (10–16).
 - Configures daily, weekly, and monthly schedules.
-- Runs tasks under the SYSTEM account.
+- Reuses the existing Task 01 execution configuration.
 - Configures highest privileges.
 - Enables execution after a missed scheduled start.
 - Uses the script directory dynamically through `$PSScriptRoot`.
@@ -124,6 +137,48 @@ Collects backup and patch-related information to support operational checks and 
 
 Performs remote server auditing to support centralized infrastructure administration.
 
+### 10 — SQL Server Health Monitoring
+
+**File:** `10-SQLServer-HealthMonitoring.ps1`
+
+Monitors local SQL Server instances, database availability, SQL Server services, database states, and database storage information.
+
+### 11 — SQL Database Backup Audit
+
+**File:** `11-SQL-DatabaseBackupAudit.ps1`
+
+Audits SQL Server database backup history, backup metadata, and available backup files. Performs backup verification where supported.
+
+### 12 — Windows Defender Security Audit
+
+**File:** `12-Defender-SecurityAudit.ps1`
+
+Checks Microsoft Defender Antivirus service status, real-time protection, security signatures, threat detection history, and Windows Firewall profiles.
+
+### 13 — Active Directory Security Audit
+
+**File:** `13-ActiveDirectory-SecurityAudit.ps1`
+
+Audits privileged Active Directory groups, disabled accounts, locked accounts, and relevant failed logon events.
+
+### 14 — Group Policy Configuration Audit
+
+**File:** `14-GPO-ConfigurationAudit.ps1`
+
+Audits Group Policy Objects, generates GPO reports, checks applied Group Policy information, and identifies available GPO backup files.
+
+### 15 — AD Authentication and LDAP Diagnostics
+
+**File:** `15-AD-Authentication-LDAP.ps1`
+
+Performs Active Directory authentication and connectivity diagnostics, including domain controller discovery, DNS checks, LDAP/LDAPS connectivity, and SPN information.
+
+### 16 — Enterprise Infrastructure Audit
+
+**File:** `16-Enterprise-InfrastructureAudit.ps1`
+
+Audits enterprise infrastructure components, including Windows Server roles and features, Failover Clustering, Hyper-V, Remote Desktop Services, WSUS, MECM, and certificate authority information.
+
 ## Automated Task Schedule
 
 The master setup script defines the following schedules:
@@ -139,16 +194,23 @@ The master setup script defines the following schedules:
 | 07 — IIS/File Server Audit | Daily | 07:00 AM |
 | 08 — Backup/Patch Audit | Weekly | Sunday, 08:00 AM |
 | 09 — Remote Server Audit | Monthly | First day, 09:00 AM |
+| 10 — SQL Server Health | Weekly | Monday, 07:30 AM |
+| 11 — SQL Database Backup | Weekly | Tuesday, 08:00 AM |
+| 12 — Defender Security | Weekly | Wednesday, 07:30 AM |
+| 13 — AD Security | Weekly | Thursday, 08:00 AM |
+| 14 — GPO Configuration | Weekly | Friday, 08:00 AM |
+| 15 — AD Authentication | Weekly | Saturday, 08:00 AM |
+| 16 — Enterprise Infrastructure | Weekly | Sunday, 09:00 AM |
 
-All nine scheduled tasks are defined in the master setup script.
+All sixteen scheduled tasks are defined in the master setup script.
 
 ### Task Scheduler Configuration
 
 - Task Scheduler folder: `\PowerShell-Scripts\`
-- Execution account: `SYSTEM`
-- Privilege level: Highest
-- Missed-start handling: Enabled
-- PowerShell executable: PowerShell 7 (`pwsh.exe`)
+- Execution account: Inherited from the existing Task 01 configuration.
+- Privilege level: Highest.
+- Missed-start handling: Enabled.
+- PowerShell executable: PowerShell 7 (`pwsh.exe`).
 
 ## Requirements
 
@@ -157,6 +219,7 @@ All nine scheduled tasks are defined in the master setup script.
 - Administrator privileges for initial task registration
 - Appropriate Windows Server roles and features for the scripts being used
 - Active Directory PowerShell module for Active Directory operations
+- SQL Server connectivity for SQL Server monitoring and auditing
 - Network connectivity and suitable permissions for remote auditing
 
 Some scripts require specific server roles, modules, permissions, or configured infrastructure components.
@@ -193,7 +256,7 @@ Open an elevated PowerShell 7 session and execute:
 .\scripts\00-Create-ScheduledTasks.ps1
 ```
 
-The master setup script creates or updates all nine scheduled tasks.
+The master setup script creates or updates the scheduled tasks while preserving the existing configuration of tasks 01–09.
 
 ### 5. Verify Scheduled Tasks
 
@@ -249,10 +312,11 @@ The `.gitkeep` files preserve the main `Logs/` and `Reports/` directories in the
 - Review script configuration and environment requirements before running scripts on production servers.
 - Update any environment-specific settings before using the scripts on another server.
 - Remote auditing requires appropriate connectivity and permissions.
-- Running tasks under SYSTEM does not automatically grant access to remote network resources.
+- Running tasks under a local account does not automatically grant access to remote network resources.
 - Scheduled execution does not replace manual verification of script results.
 - Review generated reports and logs regularly.
 - Timestamped filenames help preserve historical execution records.
+- A successful script execution does not necessarily mean every audited component is healthy; review the generated findings.
 
 ## Technologies Used
 
@@ -261,7 +325,11 @@ The `.gitkeep` files preserve the main `Logs/` and `Reports/` directories in the
 - Active Directory
 - DNS and DHCP
 - IIS
+- Microsoft SQL Server
+- Microsoft Defender
 - Windows Task Scheduler
+- Group Policy
+- LDAP/LDAPS
 - Git and GitHub
 
 ## Skills Demonstrated
@@ -274,6 +342,11 @@ The `.gitkeep` files preserve the main `Logs/` and `Reports/` directories in the
 - Storage administration
 - DNS and DHCP operations
 - IIS and file server administration
+- SQL Server monitoring and backup auditing
+- Windows security auditing
+- Group Policy administration
+- LDAP and LDAPS diagnostics
+- Enterprise infrastructure auditing
 - Scheduled task management
 - Backup and patch auditing
 - Remote server administration
